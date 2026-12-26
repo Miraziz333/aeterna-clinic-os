@@ -180,7 +180,7 @@ with tab4:
             if api_key and model_id:
                 try:
                     b64 = base64.b64encode(img_bytes).decode("utf-8")
-                    url = "https://" + "https://roboflow.com" + model_id.lstrip("/") + f"?api_key={api_key}&format=image&labels=true"
+                    url = f"https://roboflow.com{model_id.lstrip('/')}?api_key={api_key}&format=image&labels=true"
                     r = requests.post(url, data=b64, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=15)
                     if r.status_code == 200:
                         res_img = r.content
