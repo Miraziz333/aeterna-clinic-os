@@ -84,7 +84,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "📄 Автовыписка и протокол",
     "🔬 ÆTERNA Vision (Эмбриология)"
 ])
-  with tab1:
+with tab1:
     total_cycles = len(df)
     pos_hcg = int(df["Успех"].sum())
     preg_rate = round((pos_hcg / total_cycles * 100), 1) if total_cycles > 0 else 0
