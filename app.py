@@ -84,8 +84,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "📄 Автовыписка и протокол",
     "🔬 ÆTERNA Vision (Эмбриология)"
 ])
-
-with tab1:
+  with tab1:
     total_cycles = len(df)
     pos_hcg = int(df["Успех"].sum())
     preg_rate = round((pos_hcg / total_cycles * 100), 1) if total_cycles > 0 else 0
@@ -155,13 +154,12 @@ with tab1:
         Успешных=("Успех", "sum"),
         Ср_ооцитов_MII=("Ооциты_MII", "mean"),
         Ср_бластоцист=("Бластоцисты", "mean")
-        ).reset_index()
-            diag_kpi["Процент_успеха_%"] = (diag_kpi["Успешных"] / diag_kpi["Циклов"] * 100).round(1)
-            diag_kpi["Ср_ооцитов_MII"] = diag_kpi["Ср_ооцитов_MII"].round(1)
-            diag_kpi["Ср_бластоцист"] = diag_kpi["Ср_бластоцист"].round(1)
-            st.dataframe(diag_kpi, use_container_width=True, hide_index=True)
+    ).reset_index()
+    diag_kpi["Процент_успеха_%"] = (diag_kpi["Успешных"] / diag_kpi["Циклов"] * 100).round(1)
+    diag_kpi["Ср_ооцитов_MII"] = diag_kpi["Ср_ооцитов_MII"].round(1)
+    diag_kpi["Ср_бластоцист"] = diag_kpi["Ср_бластоцист"].round(1)
+    st.dataframe(diag_kpi, use_container_width=True, hide_index=True)
 
- python
     with st.expander("📋 Посмотреть полную таблицу циклов клиники и скачать Excel/CSV"):
         st.dataframe(df.drop(columns=["Успех"]), use_container_width=True, hide_index=True)
         csv_export = df.drop(columns=["Успех"]).to_csv(index=False).encode("utf-8-sig")
@@ -171,8 +169,7 @@ with tab1:
             file_name="aeterna_ivf_report.csv",
             mime="text/csv"
         )
-
-with tab2:
+    with tab2:
     st.subheader("➕ Добавить новый цикл в единую базу (Гинеколог + Эмбриолог)")
     with st.form("new_cycle_form"):
         col_g, col_e = st.columns(2)
@@ -274,7 +271,7 @@ with tab4:
         * Привязка снимков эмбрионов к обезличенному ID карты (`ER-2027-...`);
         * Формирование единого визуального паспорта эмбриона для внутреннего контроля качества лаборатории.
         """)
-        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://aeterna-vision.streamlit.app")
+        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://streamlit.app")
     with col_v2:
         st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
         st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
