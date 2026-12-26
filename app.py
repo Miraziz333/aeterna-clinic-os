@@ -10,23 +10,8 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-st.markdown("""
-<style>
-    .main-header {font-size: 2.1rem; font-weight: 700; color: #38BDF8; margin-bottom: 0.2rem;}
-    .sub-header {font-size: 1rem; color: #94A3B8; margin-bottom: 1.5rem;}
-    .disclaimer-box {
-        background-color: #FEF3C7;
-        border-left: 4px solid #F59E0B;
-        padding: 10px 14px;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        color: #78350F;
-        margin-top: 10px;
-    }
-</style>
-""", unsafe_allow_html=True)
+st.markdown('<style>.main-header{font-size:2.1rem;font-weight:700;color:#38BDF8;}.sub-header{font-size:1rem;color:#94A3B8;margin-bottom:1.5rem;}.disclaimer-box{background-color:#FEF3C7;border-left:4px solid #F59E0B;padding:10px 14px;border-radius:6px;font-size:0.85rem;color:#78350F;margin-top:10px;}</style>', unsafe_allow_html=True)
 
-""", unsafe_allow_html=True)
 
 @st.cache_data
 def load_demo_data():
