@@ -155,114 +155,126 @@ with tab1:
         Успешных=("Успех", "sum"),
         Ср_ооцитов_MII=("Ооциты_MII", "mean"),
         Ср_бластоцист=("Бластоцисты", "mean")
-    ).reset_index()
-diag_kpi["Процент_успеха_%"] = (diag_kpi["Успешных"] / diag_kpi["Циклов"] * 100).round(1)
-diag_kpi["Ср_ооцитов_MII"] = diag_kpi["Ср_ооцитов_MII"].round(1)
-diag_kpi["Ср_бластоцист"] = diag_kpi["Ср_бластоцист"].round(1)
-st.dataframe(diag_kpi, use_container_width=True, hide_index=True)
-with st.expander("📋 Посмотреть полную таблицу циклов клиники и скачать Excel/CSV"):
-st.dataframe(df.drop(columns=["Успех"]), use_container_width=True, hide_index=True)
-csv_export = df.drop(columns=["Успех"]).to_csv(index=False).encode("utf-8-sig")
-st.download_button(
-"⬇️ Скачать сводку в CSV / Excel",
-data=csv_export,
-file_name="aeterna_ivf_report.csv",
-mime="text/csv"
-)
+        ).reset_index()
+            diag_kpi["Процент_успеха_%"] = (diag_kpi["Успешных"] / diag_kpi["Циклов"] * 100).round(1)
+            diag_kpi["Ср_ооцитов_MII"] = diag_kpi["Ср_ооцитов_MII"].round(1)
+            diag_kpi["Ср_бластоцист"] = diag_kpi["Ср_бластоцист"].round(1)
+            st.dataframe(diag_kpi, use_container_width=True, hide_index=True)
+
+ python
+    with st.expander("📋 Посмотреть полную таблицу циклов клиники и скачать Excel/CSV"):
+        st.dataframe(df.drop(columns=["Успех"]), use_container_width=True, hide_index=True)
+        csv_export = df.drop(columns=["Успех"]).to_csv(index=False).encode("utf-8-sig")
+        st.download_button(
+            "⬇️ Скачать сводку в CSV / Excel",
+            data=csv_export,
+            file_name="aeterna_ivf_report.csv",
+            mime="text/csv"
+        )
+
 with tab2:
-st.subheader("➕ Добавить новый цикл в единую базу (Гинеколог + Эмбриолог)")
-with st.form("new_cycle_form"):
-col_g, col_e = st.columns(2)
-with col_g:
-st.markdown("#### 👩‍⚕️ Блок гинеколога-репродуктолога")
-card_id = st.text_input("ID карты пациентки (без ФИО)", value=f"ER-2027-0{len(df)+1}")
-cycle_date = st.date_input("Дата пункции", value=date.today())
-age = st.number_input("Возраст (лет)", min_value=18, max_value=52, value=32)
-amg = st.number_input("АМГ (нг/мл)", min_value=0.01, max_value=20.0, value=2.1, step=0.1)
-fsg = st.number_input("ФСГ (мМЕ/мл)", min_value=1.0, max_value=40.0, value=6.8, step=0.1)
-diagnosis = st.selectbox(
-"Ведущий диагноз",
-["Эндометриоз", "Трубный фактор", "Мужской фактор (ИКСИ)", "СПКЯ", "Сниженный овариальный резерв", "Неясный генез"]
-)
-protocol = st.selectbox(
-"Схема стимуляции",
-["Антагонисты ГнРГ", "Длинный протокол", "Мягкая стимуляция", "Естественный цикл"]
-)
-gynecologist = st.selectbox(
-"Лечащий гинеколог",
-["Д-р Каримова Н.А.", "Д-р Азимова Л.Р.", "Д-р Рахимова Д.Ш."]
-)
-with col_e:
-st.markdown("#### 🔬 Блок эмбриолога")
-embryologist = st.selectbox("Эмбриолог", ["Музыченко И.А.", "Д-р Садыков Т.М."])
-oocytes_mii = st.number_input("Зрелых ооцитов (MII)", min_value=0, max_value=40, value=9)
-fert_2pn = st.number_input("Нормальное оплодотворение (2PN)", min_value=0, max_value=40, value=7)
-blastocysts = st.number_input("Получено бластоцист (5–6 сут)", min_value=0, max_value=30, value=4)
-transfer_type = st.selectbox(
-"Тактика переноса",
-["1 свежий (5 сут)", "1 крио (5 сут)", "1 крио (ПГТ-А)", "1 крио (сегментация)", "Отмена (нет бл.)"]
-)
-outcome = st.selectbox("Клинический исход (ХГЧ)", ["Положительный (+)", "Отрицательный (-)", "Ожидается"])
-submitted = st.form_submit_button("💾 Сохранить цикл в базу и обновить KPI")
-if submitted:
-new_row = pd.DataFrame([{
-"ID_карты": card_id,
-"Дата": str(cycle_date),
-"Возраст": age,
-"АМГ": amg,
-"ФСГ": fsg,
-"Диагноз": diagnosis,
-"Протокол": protocol,
-"Гинеколог": gynecologist,
-"Эмбриолог": embryologist,
-"Ооциты_MII": oocytes_mii,
-"Оплодотворение_2PN": fert_2pn,
-"Бластоцисты": blastocysts,
-"Перенос": transfer_type,
-"Исход_ХГЧ": outcome
-}])
-st.session_state.df = pd.concat([st.session_state.df, new_row], ignore_index=True)
-st.success(f"Цикл {card_id} успешно добавлен! Статистика клиники пересчитана.")
-st.rerun()
+    st.subheader("➕ Добавить новый цикл в единую базу (Гинеколог + Эмбриолог)")
+    with st.form("new_cycle_form"):
+        col_g, col_e = st.columns(2)
+        with col_g:
+            st.markdown("#### 👩‍⚕️ Блок гинеколога-репродуктолога")
+            card_id = st.text_input("ID карты пациентки (без ФИО)", value=f"ER-2027-0{len(df)+1}")
+            cycle_date = st.date_input("Дата пункции", value=date.today())
+            age = st.number_input("Возраст (лет)", min_value=18, max_value=52, value=32)
+            amg = st.number_input("АМГ (нг/мл)", min_value=0.01, max_value=20.0, value=2.1, step=0.1)
+            fsg = st.number_input("ФСГ (мМЕ/мл)", min_value=1.0, max_value=40.0, value=6.8, step=0.1)
+            diagnosis = st.selectbox(
+                "Ведущий диагноз",
+                ["Эндометриоз", "Трубный фактор", "Мужской фактор (ИКСИ)", "СПКЯ", "Сниженный овариальный резерв", "Неясный генез"]
+            )
+            protocol = st.selectbox(
+                "Схема стимуляции",
+                ["Антагонисты ГнРГ", "Длинный протокол", "Мягкая стимуляция", "Естественный цикл"]
+            )
+            gynecologist = st.selectbox(
+                "Лечащий гинеколог",
+                ["Д-р Каримова Н.А.", "Д-р Азимова Л.Р.", "Д-р Рахимова Д.Ш."]
+            )
+
+        with col_e:
+            st.markdown("#### 🔬 Блок эмбриолога")
+            embryologist = st.selectbox("Эмбриолог", ["Музыченко И.А.", "Д-р Садыков Т.М."])
+            oocytes_mii = st.number_input("Зрелых ооцитов (MII)", min_value=0, max_value=40, value=9)
+            fert_2pn = st.number_input("Нормальное оплодотворение (2PN)", min_value=0, max_value=40, value=7)
+            blastocysts = st.number_input("Получено бластоцист (5–6 сут)", min_value=0, max_value=30, value=4)
+            transfer_type = st.selectbox(
+                "Тактика переноса",
+                ["1 свежий (5 сут)", "1 крио (5 сут)", "1 крио (ПГТ-А)", "1 крио (сегментация)", "Отмена (нет бл.)"]
+            )
+            outcome = st.selectbox("Клинический исход (ХГЧ)", ["Положительный (+)", "Отрицательный (-)", "Ожидается"])
+
+        submitted = st.form_submit_button("💾 Сохранить цикл в базу и обновить KPI")
+        if submitted:
+            new_row = pd.DataFrame([{
+                "ID_карты": card_id,
+                "Дата": str(cycle_date),
+                "Возраст": age,
+                "АМГ": amg,
+                "ФСГ": fsg,
+                "Диагноз": diagnosis,
+                "Протокол": protocol,
+                "Гинеколог": gynecologist,
+                "Эмбриолог": embryologist,
+                "Ооциты_MII": oocytes_mii,
+                "Оплодотворение_2PN": fert_2pn,
+                "Бластоцисты": blastocysts,
+                "Перенос": transfer_type,
+                "Исход_ХГЧ": outcome
+            }])
+            st.session_state.df = pd.concat([st.session_state.df, new_row], ignore_index=True)
+            st.success(f"Цикл {card_id} успешно добавлен! Статистика клиники пересчитана.")
+            st.rerun()
+
 with tab3:
-st.subheader("📄 Автоматическая генерация выписки и эмбриологического протокола")
-selected_id = st.selectbox("Выберите ID карты пациента", df["ID_карты"].tolist())
-row = df[df["ID_карты"] == selected_id].iloc[0]
-fert_rate = round((row["Оплодотворение_2PN"] / row["Ооциты_MII"] * 100), 1) if row["Ооциты_MII"] > 0 else 0
-blast_rate = round((row["Бластоцисты"] / row["Оплодотворение_2PN"] * 100), 1) if row["Оплодотворение_2PN"] > 0 else 0
-if st.button("⚡ Сформировать клиническое заключение в 1 клик"):
-summary_text = f"""ВЫПИСНОЙ ЭПИКРИЗ И ЭМБРИОЛОГИЧЕСКИЙ ПРОТОКОЛ ПРОГРАММЫ ВРТ (ЭКО/ИКСИ)
+    st.subheader("📄 Автоматическая генерация выписки и эмбриологического протокола")
+    selected_id = st.selectbox("Выберите ID карты пациента", df["ID_карты"].tolist())
+    row = df[df["ID_карты"] == selected_id].iloc[0]
+
+    fert_rate = round((row["Оплодотворение_2PN"] / row["Ооциты_MII"] * 100), 1) if row["Ооциты_MII"] > 0 else 0
+    blast_rate = round((row["Бластоцисты"] / row["Оплодотворение_2PN"] * 100), 1) if row["Оплодотворение_2PN"] > 0 else 0
+
+    if st.button("⚡ Сформировать клиническое заключение в 1 клик"):
+        summary_text = f"""ВЫПИСНОЙ ЭПИКРИЗ И ЭМБРИОЛОГИЧЕСКИЙ ПРОТОКОЛ ПРОГРАММЫ ВРТ (ЭКО/ИКСИ)
 ID карты пациента: {row['ID_карты']} | Дата цикла: {row['Дата']}
 Лечащий врач-репродуктолог: {row['Гинеколог']} | Эмбриолог: {row['Эмбриолог']}
+
 1. КЛИНИКО-АНАМНЕСТИЧЕСКИЕ ДАННЫЕ:
 Пациентка, {row['Возраст']} лет. Основной фактор бесплодия: {row['Диагноз']}.
 Исходный овариальный резерв: АМГ — {row['АМГ']} нг/мл, ФСГ — {row['ФСГ']} мМЕ/мл.
 Проведена контролируемая овариальная стимуляция по схеме: «{row['Протокол']}».
+
 2. ЭМБРИОЛОГИЧЕСКИЙ ЭТАП:
-• Получено зрелых ооцитов стадии MII: {row['Ооциты_MII']} шт.
-• Нормальное оплодотворение (2PN): {row['Оплодотворение_2PN']} зигот (частота оплодотворения: {fert_rate}%).
-• Культивирование до 5–6 суток: получено {row['Бластоцисты']} бластоцист (эффективность бластуляции: {blast_rate}%).
-• Тактика завершения цикла: {row['Перенос']}.
+- Получено зрелых ооцитов стадии MII: {row['Ооциты_MII']} шт.
+- Нормальное оплодотворение (2PN): {row['Оплодотворение_2PN']} зигот (частота оплодотворения: {fert_rate}%).
+- Культивирование до 5–6 суток: получено {row['Бластоцисты']} бластоцист (эффективность бластуляции: {blast_rate}%).
+- Тактика завершения цикла: {row['Перенос']}.
+
 3. ИСХОД ПРОГРАММЫ И РЕКОМЕНДАЦИИ:
 Биохимический результат (ХГЧ): {row['Исход_ХГЧ']}.
 Рекомендовано: соблюдение протокола поддержки лютеиновой фазы, контроль УЗИ органов малого таза согласно графику клиники."""
-st.text_area("Готовый черновик документа (можно скопировать в МИС или распечатать):", value=summary_text, height=340)
-st.markdown(
-'⚠️ Дисклеймер Human-in-the-Loop: Сформировано модулем ÆTERNA Docs как черновой шаблон. Документ подлежит обязательной проверке и подписи лечащим врачом.',
-unsafe_allow_html=True
-)
+        st.text_area("Готовый черновик документа (можно скопировать в МИС или распечатать):", value=summary_text, height=340)
+        st.markdown(
+            '<div class="disclaimer-box">⚠️ <b>Дисклеймер Human-in-the-Loop:</b> Сформировано модулем ÆTERNA Docs как черновой шаблон. Документ подлежит обязательной проверке и подписи лечащим врачом.</div>',
+            unsafe_allow_html=True
+        )
+
 with tab4:
-st.subheader("🔬 ÆTERNA Vision — Визуальный паспорт и архив эмбрионов")
-st.info("Модуль компьютерного зрения интегрируется непосредственно в карту пациента для стандартизированного фотоархива ооцитов и бластоцист перед переносом/криоконсервацией.")
-col_v1, col_v2 = st.columns([2, 1])
-with col_v1:
-st.markdown("""
-Возможности интегрированного модуля Vision:
-* Автоматическая сегментация внутренней клеточной массы (ICM) и трофэктодермы (TE) по фото с микроскопа (mAP@50 = 98.1%);
-* Привязка снимков эмбрионов к обезличенному ID карты (ER-2027-...);
-* Формирование единого визуального паспорта эмбриона для внутреннего контроля качества лаборатории.
-""")
-st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "streamlit.app")
-with col_v2:
-st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
-st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
+    st.subheader("🔬 ÆTERNA Vision — Визуальный паспорт и архив эмбрионов")
+    st.info("Модуль компьютерного зрения интегрируется непосредственно в карту пациента для стандартизированного фотоархива ооцитов и бластоцист перед переносом/криоконсервацией.")
+    col_v1, col_v2 = st.columns([2, 1])
+    with col_v1:
+        st.markdown("""
+        **Возможности интегрированного модуля Vision:**
+        * Автоматическая сегментация внутренней клеточной массы (`ICM`) и трофэктодермы (`TE`) по фото с микроскопа (`mAP@50 = 98.1%`);
+        * Привязка снимков эмбрионов к обезличенному ID карты (`ER-2027-...`);
+        * Формирование единого визуального паспорта эмбриона для внутреннего контроля качества лаборатории.
+        """)
+        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://aeterna-vision.streamlit.app")
+    with col_v2:
+        st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
+        st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
