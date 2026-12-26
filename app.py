@@ -169,7 +169,7 @@ with tab1:
             file_name="aeterna_ivf_report.csv",
             mime="text/csv"
         )
-    with tab2:
+with tab2:
     st.subheader("➕ Добавить новый цикл в единую базу (Гинеколог + Эмбриолог)")
     with st.form("new_cycle_form"):
         col_g, col_e = st.columns(2)
@@ -180,18 +180,9 @@ with tab1:
             age = st.number_input("Возраст (лет)", min_value=18, max_value=52, value=32)
             amg = st.number_input("АМГ (нг/мл)", min_value=0.01, max_value=20.0, value=2.1, step=0.1)
             fsg = st.number_input("ФСГ (мМЕ/мл)", min_value=1.0, max_value=40.0, value=6.8, step=0.1)
-            diagnosis = st.selectbox(
-                "Ведущий диагноз",
-                ["Эндометриоз", "Трубный фактор", "Мужской фактор (ИКСИ)", "СПКЯ", "Сниженный овариальный резерв", "Неясный генез"]
-            )
-            protocol = st.selectbox(
-                "Схема стимуляции",
-                ["Антагонисты ГнРГ", "Длинный протокол", "Мягкая стимуляция", "Естественный цикл"]
-            )
-            gynecologist = st.selectbox(
-                "Лечащий гинеколог",
-                ["Д-р Каримова Н.А.", "Д-р Азимова Л.Р.", "Д-р Рахимова Д.Ш."]
-            )
+            diagnosis = st.selectbox("Ведущий диагноз", ["Эндометриоз", "Трубный фактор", "Мужской фактор (ИКСИ)", "СПКЯ", "Сниженный овариальный резерв", "Неясный генез"])
+            protocol = st.selectbox("Схема стимуляции", ["Антагонисты ГнРГ", "Длинный протокол", "Мягкая стимуляция", "Естественный цикл"])
+            gynecologist = st.selectbox("Лечащий гинеколог", ["Д-р Каримова Н.А.", "Д-р Азимова Л.Р.", "Д-р Рахимова Д.Ш."])
 
         with col_e:
             st.markdown("#### 🔬 Блок эмбриолога")
@@ -199,10 +190,7 @@ with tab1:
             oocytes_mii = st.number_input("Зрелых ооцитов (MII)", min_value=0, max_value=40, value=9)
             fert_2pn = st.number_input("Нормальное оплодотворение (2PN)", min_value=0, max_value=40, value=7)
             blastocysts = st.number_input("Получено бластоцист (5–6 сут)", min_value=0, max_value=30, value=4)
-            transfer_type = st.selectbox(
-                "Тактика переноса",
-                ["1 свежий (5 сут)", "1 крио (5 сут)", "1 крио (ПГТ-А)", "1 крио (сегментация)", "Отмена (нет бл.)"]
-            )
+            transfer_type = st.selectbox("Тактика переноса", ["1 свежий (5 сут)", "1 крио (5 сут)", "1 крио (ПГТ-А)", "1 крио (сегментация)", "Отмена (нет бл.)"])
             outcome = st.selectbox("Клинический исход (ХГЧ)", ["Положительный (+)", "Отрицательный (-)", "Ожидается"])
 
         submitted = st.form_submit_button("💾 Сохранить цикл в базу и обновить KPI")
@@ -231,7 +219,6 @@ with tab3:
     st.subheader("📄 Автоматическая генерация выписки и эмбриологического протокола")
     selected_id = st.selectbox("Выберите ID карты пациента", df["ID_карты"].tolist())
     row = df[df["ID_карты"] == selected_id].iloc[0]
-
     fert_rate = round((row["Оплодотворение_2PN"] / row["Ооциты_MII"] * 100), 1) if row["Ооциты_MII"] > 0 else 0
     blast_rate = round((row["Бластоцисты"] / row["Оплодотворение_2PN"] * 100), 1) if row["Оплодотворение_2PN"] > 0 else 0
 
@@ -255,10 +242,7 @@ ID карты пациента: {row['ID_карты']} | Дата цикла: {r
 Биохимический результат (ХГЧ): {row['Исход_ХГЧ']}.
 Рекомендовано: соблюдение протокола поддержки лютеиновой фазы, контроль УЗИ органов малого таза согласно графику клиники."""
         st.text_area("Готовый черновик документа (можно скопировать в МИС или распечатать):", value=summary_text, height=340)
-        st.markdown(
-            '<div class="disclaimer-box">⚠️ <b>Дисклеймер Human-in-the-Loop:</b> Сформировано модулем ÆTERNA Docs как черновой шаблон. Документ подлежит обязательной проверке и подписи лечащим врачом.</div>',
-            unsafe_allow_html=True
-        )
+        st.markdown('<div class="disclaimer-box">⚠️ <b>Дисклеймер Human-in-the-Loop:</b> Сформировано модулем ÆTERNA Docs как черновой шаблон. Документ подлежит обязательной проверке и подписи лечащим врачом.</div>', unsafe_allow_html=True)
 
 with tab4:
     st.subheader("🔬 ÆTERNA Vision — Визуальный паспорт и архив эмбрионов")
@@ -275,3 +259,5 @@ with tab4:
     with col_v2:
         st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
         st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
+    
+       
