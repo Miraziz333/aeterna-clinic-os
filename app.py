@@ -243,7 +243,7 @@ with tab3:
         st.markdown("- Автоматическая сегментация внутренней клеточной массы (`ICM`) и трофэктодермы (`TE`) по фото с микроскопа (`mAP@50 = 98.1%`);")
         st.markdown("- Привязка снимков эмбрионов к обезличенному ID карты (`ER-2027-...`);")
         st.markdown("- Формирование единого визуального паспорта эмбриона для внутреннего контроля качества лаборатории.")
-        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "aeterna-vision.streamlit.app")
+        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://aeterna-vision.streamlit.app/")
     with col_v2:
         st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
         st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
