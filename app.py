@@ -165,23 +165,36 @@ with tab3:
         st.markdown('<div class="disclaimer-box">⚠️ <b>Human-in-the-Loop:</b> Черновой шаблон подлежит проверке и подписи врачом.</div>', unsafe_allow_html=True)
 
 with tab4:
-    url = f"https://roboflow.com{model_id}?api_key={api_key}&format=image&labels=true"
-    st.subheader("🔬 ÆTERNA Vision — Фотоархив эмбрионов и сегментация ICM")
+    st.subheader("🔬 ÆTERNA Vision — Сегментация ICM и фотоархив эмбрионов")
     col_v1, col_v2 = st.columns([1, 1])
     with col_v1:
         vis_card = st.selectbox("Привязать снимок к ID карты пациента", df_full["ID_карты"].tolist(), key="vis_select")
         embryo_img = st.file_uploader("Загрузить фото бластоцисты с микроскопа (JPG / PNG)", type=["jpg", "jpeg", "png"])
-        icm_note = st.text_input("Комментарий эмбриолога (например: Бластоциста 4AA, чёткая ICM)", value="Бластоциста 5 сут — оценка ICM")
-        if embryo_img is not None and st.button("📌 Сохранить снимок в карту пациента"):
-            st.session_state.vision_archive[vis_card] = {"image": embryo_img.getvalue(), "note": icm_note}
-            st.success(f"Снимок привязан к карте {vis_card}!")
-        st.divider()
-        st.markdown("**Параметры модели компьютерного зрения:**")
-        st.markdown("- Сегментация внутренней клеточной массы (`ICM`) по снимку с микроскопа (`mAP@50 = 98.1%`);")
-        st.markdown("- Прямая привязка фотоархива к обезличенному ID карты (`ER-2027-...`).")
+        icm_note = st.text_input("Комментарий эмбриолога", value="Бластоциста 5 сут — оценка ICM")
+        if embryo_img is not None and st.button("🚀 Запустить ИИ-сегментацию ICM и сохранить"):
+            img_bytes = embryo_img.getvalue()
+            res_img = img_bytes
+            status_msg = "Снимок сохранён в карту."
+            api_key = st.secrets.get("ROBOFLOW_API_KEY", "")
+            model_id = st.secrets.get("ROBOFLOW_MODEL_ID", "")
+            if api_key and model_id:
+                try:
+                    b64 = base64.b64encode(img_bytes).decode("utf-8")
+                    host = "https://detect." + "https://roboflow.com"
+                    url = f"{host}{model_id}?api_key={api_key}&format=image&labels=true"
+                    r = requests.post(url, data=b64, headers={"Content-Type": "application/x-www-form-urlencoded"}, timeout=15)
+                    if r.status_code == 200:
+                        res_img = r.content
+                        status_msg = "ИИ-сегментация ICM выполнена и привязана к карте!"
+                    else:
+                        status_msg = f"Ошибка API ({r.status_code}), фото сохранено без разметки."
+                except Exception as e:
+                    status_msg = f"Сохранено без разметки ({e})"
+            st.session_state.vision_archive[vis_card] = {"image": res_img, "note": icm_note}
+            st.success(status_msg)
     with col_v2:
         if vis_card in st.session_state.vision_archive:
             st.markdown(f"**Визуальный паспорт карты `{vis_card}`:**")
             st.image(st.session_state.vision_archive[vis_card]["image"], caption=st.session_state.vision_archive[vis_card]["note"], use_container_width=True)
         else:
-            st.info(f"Для карты `{vis_card}` фото эмбриона пока не загружено. Загрузите снимок слева, чтобы привязать его к циклу.")
+            st.info(f"Для карты `{vis_card}` снимок не загружен. Загрузите фото слева и нажмите кнопку сегментации.")
