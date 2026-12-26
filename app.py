@@ -12,8 +12,8 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .main-header {font-size: 2rem; font-weight: 700; color: #0F172A; margin-bottom: 0.2rem;}
-    .sub-header {font-size: 1rem; color: #475569; margin-bottom: 1.5rem;}
+    .main-header {font-size: 2.1rem; font-weight: 700; color: #38BDF8; margin-bottom: 0.2rem;}
+    .sub-header {font-size: 1rem; color: #94A3B8; margin-bottom: 1.5rem;}
     .disclaimer-box {
         background-color: #FEF3C7;
         border-left: 4px solid #F59E0B;
@@ -24,6 +24,8 @@ st.markdown("""
         margin-top: 10px;
     }
 </style>
+""", unsafe_allow_html=True)
+
 """, unsafe_allow_html=True)
 
 @st.cache_data
@@ -255,7 +257,8 @@ with tab4:
         * Привязка снимков эмбрионов к обезличенному ID карты (`ER-2027-...`);
         * Формирование единого визуального паспорта эмбриона для внутреннего контроля качества лаборатории.
         """)
-        st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://streamlit.app")
+                st.link_button("🚀 Открыть живой стенд ÆTERNA Vision (Streamlit)", "https://streamlit.app")
+
     with col_v2:
         st.metric("Точность сегментации ICM", "98.1%", "mAP@50")
         st.metric("Время обработки снимка", "< 0.8 сек", "Cloud Inference")
