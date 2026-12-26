@@ -156,7 +156,6 @@ with tab1:
         Ср_ооцитов_MII=("Ооциты_MII", "mean"),
         Ср_бластоцист=("Бластоцисты", "mean")
     ).reset_index()
-
 diag_kpi["Процент_успеха_%"] = (diag_kpi["Успешных"] / diag_kpi["Циклов"] * 100).round(1)
 diag_kpi["Ср_ооцитов_MII"] = diag_kpi["Ср_ооцитов_MII"].round(1)
 diag_kpi["Ср_бластоцист"] = diag_kpi["Ср_бластоцист"].round(1)
