@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import io
+import base64
+import requests
 from datetime import date
 
 st.set_page_config(page_title="æ | ÆTERNA Clinic OS", page_icon="🧬", layout="wide")
@@ -162,6 +165,7 @@ with tab3:
         st.markdown('<div class="disclaimer-box">⚠️ <b>Human-in-the-Loop:</b> Черновой шаблон подлежит проверке и подписи врачом.</div>', unsafe_allow_html=True)
 
 with tab4:
+    url = f"https://roboflow.com{model_id}?api_key={api_key}&format=image&labels=true"
     st.subheader("🔬 ÆTERNA Vision — Фотоархив эмбрионов и сегментация ICM")
     col_v1, col_v2 = st.columns([1, 1])
     with col_v1:
